@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPI Lens · Dalia Alotibi</title>
+<meta name="description" content="Drop a CSV of training records and get KPIs, charts and auto-written insights, all inside the browser.">
+<meta name="author" content="Dalia Alotibi">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22rg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3d0c1%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c98a74%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3270%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e1739%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2246%22%20fill%3D%22url%28%23bg%29%22/%3E%3Cpath%20d%3D%22M70%2050%20Q128%2074%20128%20126%20H58%22%20fill%3D%22none%22%20stroke%3D%22url%28%23rg%29%22%20stroke-width%3D%2217%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23f3d0c1%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22112%22%20r%3D%225%22%20fill%3D%22%23d9a38e%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%22157%22%20cy%3D%2288%22%20r%3D%226.5%22%20fill%3D%22%23d9a38e%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2262%22%20r%3D%228.5%22%20fill%3D%22%23f3d0c1%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f7ecf9;--mute:#c9b5d3;--plum:#5b3270;--deep:#1e0f27;--deep2:#2e1739;--rose:#f3d0c1;--copper:#c98a74;--ok:#7fd8b0;--bad:#ff8a8a;--warn:#ffd27f;--card:rgba(255,255,255,.06);--line:rgba(243,208,193,.18);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 85% -10%,#4a2560 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3a1d48 0%,transparent 55%),var(--deep);line-height:1.6}
+a{color:var(--rose)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+header.brand{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;background:rgba(30,15,39,.72)}
+header.brand svg{width:42px;height:42px;flex:none}
+header.brand .who{line-height:1.2}
+header.brand .who b{display:block;font-size:15px}
+header.brand .who small{color:var(--copper);letter-spacing:1.5px;font-size:11px;font-weight:600}
+header.brand .sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
+.pill:hover{border-color:var(--rose);background:rgba(243,208,193,.12)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--rose),var(--copper));color:#2e1739;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,138,116,.35)}
+.btn.ghost{background:transparent;color:var(--rose);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+h1.title{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:26px 0 6px;background:linear-gradient(90deg,var(--rose),#fff,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:var(--mute);margin-bottom:22px;max-width:680px}
+input,select,textarea{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-offset:1px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.grid{display:grid;gap:14px}
+footer.brand{text-align:center;color:var(--mute);font-size:12px;padding:30px 0 40px}
+footer.brand a{text-decoration:none}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi b{font-size:30px;display:block;color:var(--rose);line-height:1.1}
+.kpi small{color:var(--mute)}
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+canvas{width:100%;display:block}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--mute);margin-bottom:14px;cursor:pointer;transition:.2s}
+.drop.hov{border-color:var(--rose);background:rgba(243,208,193,.06)}
+.ins li{margin:8px 20px;color:var(--ink)}
+.ins li::marker{color:var(--copper)}
+h3{font-size:15px;margin-bottom:10px;color:var(--mute);font-weight:600}
+.fmt{font-size:12px;color:var(--mute);direction:ltr;display:inline-block}
+
+</style>
+
+</head>
+<body>
+<header class="brand">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d0c1"/><stop offset="1" stop-color="#c98a74"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3270"/><stop offset="1" stop-color="#2e1739"/></linearGradient></defs>
+<rect width="200" height="200" rx="46" fill="url(#bg)"/>
+<path d="M70 50 Q128 74 128 126 H58" fill="none" stroke="url(#rg)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="50" r="12" fill="#f3d0c1"/>
+<circle cx="150" cy="112" r="5" fill="#d9a38e" opacity=".55"/>
+<circle cx="157" cy="88" r="6.5" fill="#d9a38e" opacity=".8"/>
+<circle cx="162" cy="62" r="8.5" fill="#f3d0c1"/>
+</svg>
+
+<div class="who"><b data-t="_name"></b><small>DALIA ALOTIBI · DATA & BI</small></div>
+<div class="sp"></div>
+<button class="pill" id="langBtn" type="button">EN</button>
+</header>
+<main class="wrap">
+<h1 class="title" data-t="h1"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="drop" id="drop"><span data-t="drop"></span><br><span class="fmt">trainee,course,month,attended,sessions,completed,satisfaction</span><input type="file" id="file" accept=".csv" hidden></div>
+<div class="kpis">
+  <div class="card kpi"><b id="k1">–</b><small data-t="k1"></small></div>
+  <div class="card kpi"><b id="k2">–</b><small data-t="k2"></small></div>
+  <div class="card kpi"><b id="k3">–</b><small data-t="k3"></small></div>
+  <div class="card kpi"><b id="k4">–</b><small data-t="k4"></small></div>
+</div>
+<div class="charts">
+  <div class="card"><h3 data-t="c1"></h3><canvas id="bars" height="260"></canvas></div>
+  <div class="card"><h3 data-t="c2"></h3><canvas id="donut" height="260"></canvas></div>
+</div>
+<div class="charts" style="margin-top:12px">
+  <div class="card"><h3 data-t="c3"></h3><canvas id="line" height="200"></canvas></div>
+  <div class="card"><h3 data-t="c4"></h3><ul class="ins" id="ins"></ul></div>
+</div>
+
+</main>
+<footer class="brand">© <span id="yr"></span> <a href="https://github.com/Dalyasg">Dalia Alotibi</a> · <a href="https://dalia-alotibi.netlify.app" data-t="_site"></a></footer>
+<script>
+/* ---------- tiny i18n core (shared) ---------- */
+const T={_name:["Dalia Alotibi","داليا العتيبي"],_site:["Website","الموقع"],
+h1:["KPI Lens","عدسة المؤشرات"],
+lead:["Drop a CSV of training records (or use the built-in sample). Everything is calculated locally in your browser, and no data is uploaded anywhere.","اسحب ملف CSV لسجلات التدريب، أو استخدم العينة المدمجة. كل الحسابات تتم داخل متصفحك، ولا تُرفع أي بيانات لأي مكان."],
+drop:["📂 Drop a CSV here or click to choose. Expected columns:","📂 اسحب ملف CSV هنا أو اضغط للاختيار. الأعمدة المتوقعة:"],
+k1:["Trainees","المتدربون"],k2:["Attendance rate","نسبة الحضور"],k3:["Completion rate","نسبة الإتمام"],k4:["Avg. satisfaction / 5","متوسط الرضا / ٥"],
+c1:["Attendance by course","الحضور حسب المقرر"],c2:["Completion","الإتمام"],c3:["Monthly attendance trend","اتجاه الحضور الشهري"],c4:["Auto insights","استنتاجات تلقائية"],
+done:["completed","أتمّ"],notdone:["not yet","لم يتم"],
+i1:["Highest attendance: {c} ({v}%).","أعلى حضور: {c} ({v}٪)."],i2:["Needs attention: {c} at {v}% attendance.","يحتاج متابعة: {c} بحضور {v}٪."],
+i3:["Attendance trend is {d} by {v} points from first to last month.","اتجاه الحضور {d} بمقدار {v} نقطة من أول شهر لآخر شهر."],up:["up","صاعد"],down:["down","هابط"],
+i4:["{n} trainees attended under 60% and may need follow-up.","{n} متدربين حضورهم أقل من ٦٠٪ وقد يحتاجون متابعة."],
+i5:["Satisfaction correlates {s} with attendance (r = {r}).","الرضا مرتبط {s} بالحضور (r = {r})."],pos:["positively","إيجابياً"],neg:["negatively","سلبياً"],
+};
+let LANG=(()=>{try{return localStorage.getItem("da-lang")||"ar"}catch(e){return "ar"}})();
+const t=k=>(T[k]||[k,k])[LANG==="ar"?1:0];
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+document.getElementById("langBtn").textContent=LANG==="ar"?"EN":"عربي";
+try{localStorage.setItem("da-lang",LANG)}catch(e){}
+if(typeof onLang==="function")onLang();}
+document.getElementById("langBtn").onclick=()=>{LANG=LANG==="ar"?"en":"ar";applyLang()};
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+<script>
+const $=id=>document.getElementById(id);let DATA=[];
+function sample(){const courses=["Networking","Cybersecurity","Python","Power BI","AI Skills"],months=["2026-09","2026-10","2026-11","2026-12"];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const rows=[];
+ for(let i=1;i<=60;i++){const c=courses[i%5],m=months[Math.floor(rnd()*4)],s=12,base=c==="Python"?.62:c==="AI Skills"?.93:.8;const a=Math.min(s,Math.round(s*(base+(rnd()-.5)*.35+months.indexOf(m)*.025)));
+  rows.push({trainee:"T"+i,course:c,month:m,attended:a,sessions:s,completed:a/s>.7&&rnd()>.15?1:0,satisfaction:Math.min(5,Math.max(1,Math.round((2.2+a/s*2.6+(rnd()-.5))*10)/10))})}return rows;}
+function parseCSV(txt){const L=txt.replace(/^﻿/,"").trim().split(/\r?\n/);const h=L[0].split(",").map(s=>s.trim().toLowerCase());
+ return L.slice(1).map(l=>{const v=l.split(",");const o={};h.forEach((k,i)=>o[k]=isNaN(v[i])||v[i]===""?(v[i]||"").trim():+v[i]);return o});}
+const pct=x=>Math.round(x*100);
+function analyze(){const D=DATA;if(!D.length)return;const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
+ const att=sum(D,r=>r.attended)/sum(D,r=>r.sessions),comp=sum(D,r=>+r.completed)/D.length,sat=sum(D,r=>r.satisfaction)/D.length;
+ $("k1").textContent=new Set(D.map(r=>r.trainee)).size;$("k2").textContent=pct(att)+"%";$("k3").textContent=pct(comp)+"%";$("k4").textContent=sat.toFixed(1);
+ const by=(k)=>{const m={};D.forEach(r=>{(m[r[k]]=m[r[k]]||{a:0,s:0}).a+=r.attended;m[r[k]].s+=r.sessions});return Object.entries(m).map(([n,v])=>[n,v.a/v.s])};
+ const C=by("course").sort((a,b)=>b[1]-a[1]),M=by("month").sort((a,b)=>a[0]<b[0]?-1:1);
+ bars(C);donut(comp);line(M);
+ const ins=[t("i1").replace("{c}",C[0][0]).replace("{v}",pct(C[0][1])),t("i2").replace("{c}",C.at(-1)[0]).replace("{v}",pct(C.at(-1)[1]))];
+ if(M.length>1){const d=pct(M.at(-1)[1])-pct(M[0][1]);ins.push(t("i3").replace("{d}",t(d>=0?"up":"down")).replace("{v}",Math.abs(d)))}
+ ins.push(t("i4").replace("{n}",D.filter(r=>r.attended/r.sessions<.6).length));
+ const xs=D.map(r=>r.attended/r.sessions),ys=D.map(r=>r.satisfaction),mx=xs.reduce((a,b)=>a+b)/xs.length,my=ys.reduce((a,b)=>a+b)/ys.length;
+ const r=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/Math.sqrt(xs.reduce((s,x)=>s+(x-mx)**2,0)*ys.reduce((s,y)=>s+(y-my)**2,0));
+ ins.push(t("i5").replace("{s}",t(r>=0?"pos":"neg")).replace("{r}",r.toFixed(2)));
+ $("ins").innerHTML=ins.map(s=>`<li>${s}</li>`).join("");}
+function ctx(id){const c=$(id),dpr=devicePixelRatio||1,w=c.clientWidth,h=+c.getAttribute("height");c.width=w*dpr;c.height=h*dpr;c.style.height=h+"px";const x=c.getContext("2d");x.scale(dpr,dpr);x.font="12px 'IBM Plex Sans Arabic',sans-serif";return[x,w,h]}
+function grad(x,h){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"#f3d0c1");g.addColorStop(1,"#c98a74");return g}
+function bars(C){const[x,w,h]=ctx("bars");const pad=34,bw=(w-pad*2)/C.length;x.strokeStyle="rgba(243,208,193,.15)";
+ [0,.25,.5,.75,1].forEach(v=>{const y=h-pad-(h-pad*2)*v;x.beginPath();x.moveTo(pad,y);x.lineTo(w-10,y);x.stroke();x.fillStyle="#c9b5d3";x.fillText(v*100+"%",2,y+4)});
+ C.forEach(([n,v],i)=>{const bh=(h-pad*2)*v,X=pad+i*bw+bw*.18,W=bw*.64;x.fillStyle=grad(x,h);x.beginPath();x.roundRect(X,h-pad-bh,W,bh,6);x.fill();
+  x.fillStyle="#f7ecf9";x.textAlign="center";x.fillText(pct(v)+"%",X+W/2,h-pad-bh-6);x.fillStyle="#c9b5d3";x.fillText(n,X+W/2,h-pad+16);x.textAlign="start"});}
+function donut(p){const[x,w,h]=ctx("donut");const cx=w/2,cy=h/2,R=Math.min(w,h)/2-16;x.lineWidth=22;x.lineCap="round";
+ x.strokeStyle="rgba(255,255,255,.08)";x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ x.strokeStyle=grad(x,h);x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+p*2*Math.PI);x.stroke();
+ x.fillStyle="#f7ecf9";x.textAlign="center";x.font="700 30px 'IBM Plex Sans Arabic'";x.fillText(pct(p)+"%",cx,cy+6);x.font="12px 'IBM Plex Sans Arabic'";x.fillStyle="#c9b5d3";x.fillText(t("done"),cx,cy+26);}
+function line(M){const[x,w,h]=ctx("line");const pad=30,lo=Math.min(...M.map(m=>m[1]))-.05,hi=Math.max(...M.map(m=>m[1]))+.05;
+ const P=M.map(([n,v],i)=>[pad+i*(w-pad*2)/Math.max(1,M.length-1),h-pad-(v-lo)/(hi-lo)*(h-pad*2)]);
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(243,208,193,.35)");g.addColorStop(1,"rgba(243,208,193,0)");
+ x.fillStyle=g;x.beginPath();x.moveTo(P[0][0],h-pad);P.forEach(p=>x.lineTo(...p));x.lineTo(P.at(-1)[0],h-pad);x.fill();
+ x.strokeStyle="#f3d0c1";x.lineWidth=2.5;x.beginPath();P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();
+ P.forEach((p,i)=>{x.fillStyle="#f3d0c1";x.beginPath();x.arc(...p,4,0,7);x.fill();x.fillStyle="#c9b5d3";x.textAlign="center";x.fillText(M[i][0],p[0],h-8);x.fillStyle="#f7ecf9";x.fillText(pct(M[i][1])+"%",p[0],p[1]-10)});}
+const drop=$("drop");drop.onclick=()=>$("file").click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("hov")};drop.ondragleave=()=>drop.classList.remove("hov");
+const load=f=>f&&f.text().then(s=>{DATA=parseCSV(s);analyze()});
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("hov");load(e.dataTransfer.files[0])};$("file").onchange=e=>load(e.target.files[0]);
+addEventListener("resize",()=>analyze());function onLang(){analyze()}
+DATA=sample();document.fonts?document.fonts.ready.then(analyze):analyze();
+
+</script>
+<script>applyLang();</script>
+</body>
+</html>
