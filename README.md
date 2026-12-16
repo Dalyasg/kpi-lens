@@ -10,8 +10,6 @@ A privacy-first mini BI dashboard for training departments. Drop a CSV of traini
 
 **▶ Open the dashboard:** https://dalyasg.github.io/kpi-lens/
 
-![Preview](preview.jpg)
-
 ## CSV format
 ```csv
 trainee,course,month,attended,sessions,completed,satisfaction
@@ -21,6 +19,14 @@ Nothing leaves the browser, so it is safe for internal data. A realistic sample 
 
 ## Why
 It is the same thinking as a Power BI report (clean data → KPIs → visuals → insights), packaged as a zero-setup web tool.
+
+## Project structure
+```
+index.html      markup
+css/style.css   styles (brand palette, RTL/LTR layout)
+js/i18n.js      Arabic/English interface switch
+js/app.js       application logic
+```
 
 ---
 Built by **Dalia Alotibi** · Power BI & Training Analytics
